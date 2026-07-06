@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICT PMO Blueprint Wiki · 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --void:#07090f;--surface:#0b0d18;--card:#0f1120;--card-2:#131626;
+  --border:#191e32;--border-2:#202540;
+  --ink:#f0f2fa;--mid:#7b82a0;--muted:#3a3f5a;
+  --b1:#f97316;--b2:#3b82f6;--b3:#a855f7;--b4:#10b981;
+  --b5:#f59e0b;--b6:#ec4899;--b7:#06b6d4;--b8:#84cc16;
+  --b1d:rgba(249,115,22,0.08);--b2d:rgba(59,130,246,0.08);
+  --b3d:rgba(168,85,247,0.08);--b4d:rgba(16,185,129,0.08);
+  --b5d:rgba(245,158,11,0.08);--b6d:rgba(236,72,153,0.08);
+  --b7d:rgba(6,182,212,0.08);--b8d:rgba(132,204,22,0.08);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--void);color:var(--ink);font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.masthead{padding:64px 48px 48px;position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+.masthead-bg{position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 15% 50%,rgba(249,115,22,0.06) 0%,transparent 70%),radial-gradient(ellipse 40% 50% at 85% 30%,rgba(59,130,246,0.05) 0%,transparent 70%);pointer-events:none}
+.masthead-content{position:relative;max-width:920px}
+.eyebrow{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--b1);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--b1)}
+.masthead h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,5vw,60px);font-weight:800;line-height:1.06;letter-spacing:-0.03em;margin-bottom:20px}
+.masthead h1 em{font-style:normal;color:var(--b1)}
+.masthead-sub{font-size:16px;font-weight:300;color:var(--mid);max-width:620px;line-height:1.75;margin-bottom:28px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:5px 12px;border-radius:20px;border:1px solid var(--border-2);color:var(--mid);background:var(--surface)}
+.pill.live{border-color:var(--b1);color:var(--b1);background:var(--b1d)}
+.nav-strip{display:flex;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;overflow-x:auto}
+.nav-btn{flex:1;min-width:130px;padding:13px 14px;font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;text-align:center;transition:color .15s,border-color .15s}
+.nav-btn:hover{color:var(--ink)}
+.nav-btn[data-p="pm"].active{color:var(--b1);border-bottom-color:var(--b1)}
+.nav-btn[data-p="gv"].active{color:var(--b2);border-bottom-color:var(--b2)}
+.nav-btn[data-p="rc"].active{color:var(--b3);border-bottom-color:var(--b3)}
+.nav-btn[data-p="br"].active{color:var(--b4);border-bottom-color:var(--b4)}
+.nav-btn[data-p="ai"].active{color:var(--b5);border-bottom-color:var(--b5)}
+.nav-btn[data-p="om"].active{color:var(--b6);border-bottom-color:var(--b6)}
+.nav-btn[data-p="rm"].active{color:var(--b7);border-bottom-color:var(--b7)}
+.nav-btn[data-p="sh"].active{color:var(--b8);border-bottom-color:var(--b8)}
+.panel{display:none}.panel.active{display:block}
+.wrap{max-width:1060px;margin:0 auto;padding:0 32px}
+.section{padding:48px 0 0}.section:last-child{padding-bottom:64px}
+.s-label{font-family:'Space Grotesk',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;margin-bottom:6px}
+.s-title{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;letter-spacing:-0.01em;margin-bottom:20px;line-height:1.2}
+.s-intro{font-size:14px;color:var(--mid);max-width:700px;line-height:1.8;margin-bottom:32px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:32px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-bottom:32px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px 24px;transition:background .15s,border-color .15s}
+.card:hover{background:var(--card-2);border-color:var(--border-2)}
+.card-icon{font-size:22px;margin-bottom:12px}
+.card h3{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;margin-bottom:8px}
+.card p{font-size:12px;color:var(--mid);line-height:1.7}
+.card ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:5px}
+.card li{font-size:12px;color:var(--mid);padding-left:14px;position:relative;line-height:1.55}
+.card li::before{content:'›';position:absolute;left:0}
+.card li strong{color:var(--ink);font-weight:600}
+.stats{display:flex;gap:1px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:32px;flex-wrap:wrap}
+.stat{flex:1;background:var(--card);padding:18px 16px;text-align:center;min-width:120px}
+.stat-val{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:800;line-height:1;margin-bottom:5px}
+.stat-lbl{font-size:11px;color:var(--mid);line-height:1.4}
+.bp-table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:32px}
+.bp-table th{background:var(--surface);color:var(--muted);font-family:'Space Grotesk',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;padding:11px 16px;text-align:left}
+.bp-table td{padding:12px 16px;font-size:12px;color:var(--mid);border-bottom:1px solid var(--border);vertical-align:top;line-height:1.6}
+.bp-table tr:last-child td{border-bottom:none}
+.bp-table tr:hover td{background:var(--card-2)}
+.td-h{font-weight:600;color:var(--ink);display:block;margin-bottom:2px}
+.callout{border-radius:10px;padding:20px 24px;margin-bottom:32px}
+.callout-head{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.callout p{font-size:13px;line-height:1.75;margin-bottom:8px}
+.callout p:last-child{margin-bottom:0}
+.callout strong{font-weight:600}
+.matrix{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:32px}
+.mx-cell{background:var(--card);padding:20px 22px}
+.mx-cell h4{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;margin-bottom:10px}
+.mx-cell ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.mx-cell li{font-size:12px;color:var(--mid);padding-left:14px;position:relative;line-height:1.5}
+.mx-cell li::before{content:'›';position:absolute;left:0}
+.checklist{display:flex;flex-direction:column;gap:8px;margin-bottom:32px}
+.cl-item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 16px}
+.cl-item input[type=checkbox]{margin-top:2px;flex-shrink:0;width:15px;height:15px}
+.cl-item label{font-size:12px;color:var(--mid);line-height:1.6;cursor:pointer}
+.cl-item label strong{color:var(--ink);font-weight:600;display:block;margin-bottom:2px}
+.flow{display:flex;align-items:center;overflow-x:auto;margin-bottom:32px;padding-bottom:8px}
+.fn{flex-shrink:0;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;text-align:center;min-width:100px}
+.fn-icon{font-size:16px;margin-bottom:4px}
+.fn-label{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;color:var(--ink)}
+.fn-sub{font-size:10px;color:var(--muted);margin-top:2px}
+.fa{color:var(--muted);font-size:16px;padding:0 6px;flex-shrink:0}
+hr.div{border:none;border-top:1px solid var(--border);margin:40px 0}
+.footer{background:var(--surface);border-top:1px solid var(--border);padding:24px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--muted)}
+.footer strong{color:var(--mid)}
+@media(max-width:640px){.masthead{padding:48px 20px 36px}.wrap{padding:0 16px}.matrix{grid-template-columns:1fr}.footer{flex-direction:column;text-align:center;padding:20px}.nav-btn{min-width:110px;font-size:9px}}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-bg"></div>
+  <div class="masthead-content">
+    <div class="eyebrow">ICT PMO Blueprint Wiki · July 2026</div>
+    <h1>Eight Blueprints for the<br><em>AI-Era ICT PMO</em></h1>
+    <p class="masthead-sub">A comprehensive practitioner reference covering portfolio management, governance, resource & capacity, benefits realisation, AI-augmented PMO, operating model, reporting & metrics, and stakeholder management — calibrated for 2026 and beyond.</p>
+    <div class="pills">
+      <span class="pill live">Gartner PPM Predicts 2026</span>
+      <span class="pill live">Agentic AI in PMO</span>
+      <span class="pill">Hybrid Delivery Models</span>
+      <span class="pill">Value Management Office</span>
+      <span class="pill">PMI Pulse 2025</span>
+      <span class="pill">SAFe · Waterfall · Hybrid</span>
+    </div>
+  </div>
+</div>
+
+<div class="nav-strip">
+  <button class="nav-btn active" data-p="pm">01 · Portfolio Mgmt</button>
+  <button class="nav-btn" data-p="gv">02 · Governance</button>
+  <button class="nav-btn" data-p="rc">03 · Resource & Capacity</button>
+  <button class="nav-btn" data-p="br">04 · Benefits Realisation</button>
+  <button class="nav-btn" data-p="ai">05 · AI-Augmented PMO</button>
+  <button class="nav-btn" data-p="om">06 · Operating Model</button>
+  <button class="nav-btn" data-p="rm">07 · Reporting & Metrics</button>
+  <button class="nav-btn" data-p="sh">08 · Stakeholder Mgmt</button>
+</div>
+
+<!-- ═══ 01 · PORTFOLIO MANAGEMENT ═══ -->
+<div class="panel active" id="p-pm"><div class="wrap">
+  <div class="section">
+    <div class="s-label" style="color:var(--b1)">Blueprint 01</div>
+    <div class="s-title">Portfolio Management Blueprint</div>
+    <p class="s-intro">The ICT PMO of 2026 is not a tracking function — it is a strategic portfolio engine. The shift from project-output accountability to portfolio-outcome accountability is the defining transformation. PMOs that cling to compliance reporting are at existential risk. Those that pivot to portfolio intelligence are indispensable.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b1)">2026 Signals</div>
+    <div class="s-title">The forces reshaping portfolio management</div>
+    <div class="stats">
+      <div class="stat"><div class="stat-val" style="color:var(--b1)">18%</div><div class="stat-lbl">PMO professionals with high business acumen — 27% higher project failure rate without it (PMI 2025)</div></div>
+      <div class="stat"><div class="stat-val" style="color:var(--b1)">14%</div><div class="stat-lbl">IT leaders confident their data is governed for AI — the portfolio analytics foundation is broken for most</div></div>
+      <div class="stat"><div class="stat-val" style="color:var(--b1)">57%</div><div class="stat-lbl">CIOs cite data preparedness as significant AI barrier — the PMO data problem (Gartner 2026)</div></div>
+      <div class="stat"><div class="stat-val" style="color:var(--b1)">33%</div><div class="stat-lbl">Organisations stuck in pilot paralysis — 24 AI pilots, 3 reach production (IDC APAC)</div></div>
+      <div class="stat"><div class="stat-val" style="color:var(--b1)">VMO</div><div class="stat-lbl">Value Management Office — the PMO evolution replacing process compliance with value delivery</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b1)">Portfolio Hierarchy</div>
+    <div class="s-title">The modern ICT portfolio structure</div>
+    <div class="flow">
+      <div class="fn"><div class="fn-icon">🎯</div><div class="fn-label">Strategy</div><div class="fn-sub">Strategic themes</div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-icon">💼</div><div class="fn-label">Portfolio</div><div class="fn-sub">Investment envelopes</div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-icon">🗂️</div><div class="fn-label">Programme</div><div class="fn-sub">Related projects</div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-icon">📋</div><div class="fn-label">Project</div><div class="fn-sub">Defined scope</div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-icon">🏃</div><div class="fn-label">Product</div><div class="fn-sub">Ongoing delivery</div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-icon">📊</div><div class="fn-label">Value</div><div class="fn-sub">Measured outcomes</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b1)">Prioritisation</div>
+    <div class="s-title">What replaces the project queue — portfolio prioritisation frameworks</div>
+    <div class="g3">
+      <div class="card" style="border-top:2px solid var(--b1)">
+        <div class="card-icon">⚖️</div>
+        <h3>WSJF — Weighted Shortest Job First</h3>
+        <p>The SAFe prioritisation model. Scores initiatives on Cost of Delay divided by job size. Makes economic trade-offs visible and defensible.</p>
+        <ul>
+          <li>Cost of Delay = User/Business Value + Time Criticality + Risk Reduction</li>
+          <li>Job Size = relative effort or duration estimate</li>
+          <li>WSJF = Cost of Delay ÷ Job Size</li>
+          <li>Best for: product and feature prioritisation within an ART or programme</li>
+          <li>Limitation: requires honest scoring — avoid gaming by sponsors</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b2)">
+        <div class="card-icon">📊</div>
+        <h3>Strategic Alignment Scoring</h3>
+        <p>Each initiative scored against strategic themes with weighted criteria. Makes portfolio-strategy alignment visible and auditable.</p>
+        <ul>
+          <li>Define 4–6 strategic themes with executive agreement</li>
+          <li>Score each initiative: High/Medium/Low against each theme</li>
+          <li>Weight themes by strategic priority</li>
+          <li>Best for: annual portfolio shaping and investment allocation</li>
+          <li>Pitfall: scoring becomes political — calibrate with data, not perception</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b4)">
+        <div class="card-icon">🔮</div>
+        <h3>AI-Driven Portfolio Scoring</h3>
+        <p>Machine learning models trained on historical project data predict delivery risk, benefit realisation probability, and resource contention before commitment.</p>
+        <ul>
+          <li>Predictive analytics: forecast schedule variance and budget risk at intake</li>
+          <li>Scenario modelling: test portfolio trade-offs before committing</li>
+          <li>Only reliable when data quality is high — 14% of PMOs are ready</li>
+          <li>Best for: mature PMOs with 3+ years of consistent project data</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b1)">Hybrid Delivery</div>
+    <div class="s-title">Fit-for-purpose delivery — the 2026 standard</div>
+    <p class="s-intro">The PMO mandate in 2026 is not to enforce a single methodology but to match delivery approach to project reality. Most large ICT portfolios contain three distinct project types that require different governance models.</p>
+    <table class="bp-table">
+      <thead><tr><th>Project type</th><th>Characteristics</th><th>Best delivery approach</th><th>PMO governance model</th></tr></thead>
+      <tbody>
+        <tr><td><span class="td-h">Product & Software</span>Evolving requirements, continuous delivery</td><td>Unclear end state, frequent stakeholder input, fast-changing market</td><td>Agile / SAFe — iterative, squad-based, PI cadence</td><td>OKR-based outcomes, flow metrics, PI predictability — not Gantt tracking</td></tr>
+        <tr><td><span class="td-h">Infrastructure & Platform</span>Defined scope, procurement dependencies</td><td>Known requirements, hardware/vendor constraints, compliance obligations</td><td>Waterfall with agile sprint for configuration — hybrid</td><td>Milestone governance, dependency tracking, change control board</td></tr>
+        <tr><td><span class="td-h">Transformation & Change</span>Complex stakeholder landscape, behaviour change</td><td>High ambiguity, organisational resistance, long horizon</td><td>Programme management with agile workstreams</td><td>Benefits governance, change readiness tracking, executive steering</td></tr>
+        <tr><td><span class="td-h">AI & Data Initiatives</span>Experimental, data-dependent, governance-intensive</td><td>Unclear ROI at outset, ethics and compliance overlay, rapid model iteration</td><td>Time-boxed sprints with explicit kill criteria</td><td>AI governance overlay, benefits hypothesis tracking, pilot-to-production gate</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout" style="background:var(--b1d);border:1px solid rgba(249,115,22,0.2)">
+      <div class="callout-head" style="color:var(--b1)">🏆 PMO Authority Point</div>
+      <p style="color:rgba(255,200,160,0.85)">The PMO that enforces one methodology across all project types is creating waste, not governance. The authority move is to design a fit-for-purpose delivery taxonomy — documented, agreed with the CIO, and operationalised in intake. <strong>The goal is not to be Agile. The goal is to deliver.</strong> The PMO earns its seat at the table by enabling speed, not policing process.</p>
+    </div>
+  </div>
+</div></div>
+
+<!-- ═══ 02 · GOVERNANCE ═══ -->
+<div class="panel" id="p-gv"><div class="wrap">
+  <div class="section">
+    <div class="s-label" style="color:var(--b2)">Blueprint 02</div>
+    <div class="s-title">Governance Blueprint</div>
+    <p class="s-intro">ICT PMO governance in 2026 is not about control — it is about enabling fast, safe decision-making at the right level. The governance trap is adding approval layers that slow delivery without reducing risk. The governance design challenge is making decisions predictable, traceable, and appropriately delegated.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b2)">Governance Layers</div>
+    <div class="s-title">Three-tier ICT governance architecture</div>
+    <div class="g3">
+      <div class="card" style="border-top:2px solid var(--b6)">
+        <div class="card-icon">🏛️</div>
+        <h3>Portfolio Governance</h3>
+        <p>Strategic investment decisions. Portfolio Steering Committee with CIO, CFO, and Business Unit leaders. Meets quarterly — decisions only, no status.</p>
+        <ul>
+          <li>Portfolio investment allocation and reallocation</li>
+          <li>Strategic theme priority changes</li>
+          <li>Major programme approvals (&gt;$1M or high strategic risk)</li>
+          <li>Benefits realisation performance vs. investment</li>
+          <li>AI portfolio ethics and risk sign-off</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b2)">
+        <div class="card-icon">🚂</div>
+        <h3>Programme Governance</h3>
+        <p>Programme and project delivery decisions. Programme Board with sponsor, PMO lead, and delivery leads. Meets monthly — scope, risk, and benefit decisions.</p>
+        <ul>
+          <li>Scope change approval above threshold</li>
+          <li>Risk escalation from project level</li>
+          <li>Dependency resolution between projects</li>
+          <li>Resource conflict arbitration</li>
+          <li>Stage gate approvals (business case → delivery → benefits)</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b4)">
+        <div class="card-icon">⚡</div>
+        <h3>Project Governance</h3>
+        <p>Day-to-day delivery decisions. Project team with PM and technical leads. Decisions within approved tolerances — no escalation required.</p>
+        <ul>
+          <li>Scope changes within approved tolerance</li>
+          <li>Sprint/iteration planning and retrospective</li>
+          <li>Team-level risk and issue management</li>
+          <li>Vendor and technical decisions within scope</li>
+          <li>Escalate: anything outside tolerance to Programme Board</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b2)">Stage Gates</div>
+    <div class="s-title">The ICT project lifecycle — stage gate model</div>
+    <div class="flow">
+      <div class="fn"><div class="fn-icon">💡</div><div class="fn-label">Ideation</div><div class="fn-sub">Concept note</div></div>
+      <div class="fa">▶</div>
+      <div class="fn"><div class="fn-icon">📋</div><div class="fn-label">Gate 1</div><div class="fn-sub">Strategic fit</div></div>
+      <div class="fa">▶</div>
+      <div class="fn"><div class="fn-icon">📊</div><div class="fn-label">Business Case</div><div class="fn-sub">Full analysis</div></div>
+      <div class="fa">▶</div>
+      <div class="fn"><div class="fn-icon">✅</div><div class="fn-label">Gate 2</div><div class="fn-sub">Investment approved</div></div>
+      <div class="fa">▶</div>
+      <div class="fn"><div class="fn-icon">🏗️</div><div class="fn-label">Delivery</div><div class="fn-sub">Agile or waterfall</div></div>
+      <div class="fa">▶</div>
+      <div class="fn"><div class="fn-icon">🚀</div><div class="fn-label">Gate 3</div><div class="fn-sub">Go-live readiness</div></div>
+      <div class="fa">▶</div>
+      <div class="fn"><div class="fn-icon">📈</div><div class="fn-label">Benefits</div><div class="fn-sub">Post-impl review</div></div>
+    </div>
+
+    <table class="bp-table">
+      <thead><tr><th>Gate</th><th>Decision</th><th>Who decides</th><th>Evidence required</th><th>Failure = </th></tr></thead>
+      <tbody>
+        <tr><td><span class="td-h">Gate 1 · Strategic Fit</span></td><td>Proceed to full business case?</td><td>PMO + Portfolio Sponsor</td><td>Concept note, strategic alignment score, high-level cost estimate</td><td>Park, redirect, or reject — not just "more information needed"</td></tr>
+        <tr><td><span class="td-h">Gate 2 · Investment</span></td><td>Approve funding and delivery?</td><td>Portfolio Steering Committee</td><td>Full business case, risk assessment, resource plan, benefit hypothesis</td><td>Staged funding, conditional approval, or rejection with rationale</td></tr>
+        <tr><td><span class="td-h">Gate 3 · Go-Live</span></td><td>Approve production deployment?</td><td>Programme Board + IT Risk</td><td>Testing sign-off, security clearance, change management readiness, rollback plan</td><td>Delay — never deploy without gate sign-off for critical systems</td></tr>
+        <tr><td><span class="td-h">Post-Implementation Review</span></td><td>Did we deliver the benefits?</td><td>PMO + Benefit Owner</td><td>Benefit actuals vs. targets, lessons learned, recommendations</td><td>Escalate to Portfolio Steering — informs future investment decisions</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b2)">Decision Rights</div>
+    <div class="s-title">What the PMO decides vs. escalates — the RACI clarity model</div>
+    <div class="matrix">
+      <div class="mx-cell">
+        <h4 style="color:var(--b2)">PMO Decides Autonomously</h4>
+        <ul>
+          <li>Project classification and governance tier assignment</li>
+          <li>Template, standard, and methodology selection</li>
+          <li>Project health ratings (RAG status) — based on objective criteria</li>
+          <li>Minor scope changes within approved tolerance</li>
+          <li>Resource allocation within approved capacity plan</li>
+          <li>Reporting cadence and format</li>
+        </ul>
+      </div>
+      <div class="mx-cell">
+        <h4 style="color:var(--b1)">PMO Recommends, Sponsor Decides</h4>
+        <ul>
+          <li>Scope changes outside tolerance</li>
+          <li>Budget reallocation between projects</li>
+          <li>Project pause, cancel, or accelerate decisions</li>
+          <li>Risk escalation response</li>
+          <li>Vendor selection (above threshold)</li>
+          <li>Go-live timing decisions with business impact</li>
+        </ul>
+      </div>
+      <div class="mx-cell">
+        <h4 style="color:var(--b6)">Portfolio Steering Decides</h4>
+        <ul>
+          <li>New project approval above investment threshold</li>
+          <li>Portfolio rebalancing — stopping funded work</li>
+          <li>Strategic theme changes</li>
+          <li>Major risk acceptance at portfolio level</li>
+          <li>Annual investment envelope setting</li>
+        </ul>
+      </div>
+      <div class="mx-cell">
+        <h4 style="color:var(--b3)">Never Ambiguous (Document These)</h4>
+        <ul>
+          <li>Who has final say on scope in dispute</li>
+          <li>Who approves unplanned spend above $X</li>
+          <li>Who can halt a project in flight</li>
+          <li>Who owns the benefit — delivery team or business unit?</li>
+          <li>Who signs off on AI use case deployment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ═══ 03 · RESOURCE & CAPACITY ═══ -->
+<div class="panel" id="p-rc"><div class="wrap">
+  <div class="section">
+    <div class="s-label" style="color:var(--b3)">Blueprint 03</div>
+    <div class="s-title">Resource & Capacity Blueprint</div>
+    <p class="s-intro">Resource management is the primary operational constraint facing ICT PMOs in 2026. The bottleneck has shifted — it is no longer budget, it is <strong>limited resource capacity</strong>. Hybrid and distributed work models, shared resources across projects, and increasingly dynamic portfolios have made traditional resource management frameworks obsolete.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b3)">The Capacity Problem</div>
+    <div class="s-title">Why resource management keeps failing</div>
+    <div class="g3">
+      <div class="card" style="border-top:2px solid var(--b3)">
+        <div class="card-icon">🔄</div>
+        <h3>The Multi-Project Trap</h3>
+        <p>Engineers assigned across 3–5 projects simultaneously. Context-switching overhead destroys throughput. Visible in resource plans as 100% utilisation — invisible as actual delivery failure.</p>
+        <ul>
+          <li>Context switching costs 20–40% of productive time (research consensus)</li>
+          <li>WIP limit discipline: the solution, not better scheduling</li>
+          <li>PMO role: enforce WIP limits at portfolio level, not just project level</li>
+          <li>Signal: high utilisation + low velocity = context switching problem</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b3)">
+        <div class="card-icon">🎯</div>
+        <h3>Skill Mismatch vs. Headcount Shortage</h3>
+        <p>Most resource constraints are skill mismatches, not headcount shortages. The portfolio needs AI engineers — the available pool has Java developers. Hiring takes months; retraining takes quarters.</p>
+        <ul>
+          <li>Skills taxonomy: map current capability to portfolio demand</li>
+          <li>Quarterly skills gap forecast: 2 PI horizons ahead</li>
+          <li>Build vs. Buy vs. Borrow decision for each skill gap</li>
+          <li>AI skills now command 56% premium — budget for it</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b3)">
+        <div class="card-icon">📊</div>
+        <h3>Invisible Capacity — The Hidden Work</h3>
+        <p>BAU support, technical debt, unplanned incidents, and governance overhead consume 20–40% of team capacity that never appears in project resource plans.</p>
+        <ul>
+          <li>Time-box BAU and unplanned work in capacity model — not optional</li>
+          <li>Track actual vs planned capacity allocation monthly</li>
+          <li>Sustainability check: no team above 80% planned utilisation</li>
+          <li>AI signal: rising rework rate = hidden work consuming capacity</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b3)">Capacity Planning Model</div>
+    <div class="s-title">Rolling capacity planning — replacing annual headcount budgeting</div>
+    <table class="bp-table">
+      <thead><tr><th>Horizon</th><th>Planning activity</th><th>Owner</th><th>Output</th></tr></thead>
+      <tbody>
+        <tr><td><span class="td-h">Current PI (0–10 weeks)</span>Operational</td><td>Actual vs planned tracking. Blocker resolution. Reallocation within approved capacity.</td><td>PMO + Delivery Leads</td><td>Weekly capacity dashboard. Escalation of conflicts within 48hrs.</td></tr>
+        <tr><td><span class="td-h">Next PI (10–20 weeks)</span>Tactical</td><td>Capacity commitments for next PI. Skill demand vs supply gap. Hiring/contractor decisions.</td><td>PMO + Resource Managers</td><td>PI capacity plan. Recruitment triggers. Contractor SOWs initiated.</td></tr>
+        <tr><td><span class="td-h">2–4 PIs (20–40 weeks)</span>Strategic</td><td>Portfolio demand forecast. Skills gap analysis. Build/Buy/Borrow decisions. Budget inputs.</td><td>PMO + CIO</td><td>Rolling resource forecast. Skills investment recommendations. Budget adjustment requests.</td></tr>
+        <tr><td><span class="td-h">Annual Portfolio</span>Investment</td><td>Full portfolio capacity envelope. Strategic workforce planning. AI and technology skills investment.</td><td>PMO + CIO + CFO</td><td>Annual capacity budget. Workforce strategy. Skills investment plan.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b3)">AI-Augmented Resource Optimisation</div>
+    <div class="s-title">What AI now enables in resource management</div>
+    <div class="g2">
+      <div class="card">
+        <h3>Predictive Capacity Forecasting</h3>
+        <ul>
+          <li>AI models trained on historical project data predict capacity demand 2–3 PIs ahead — before the resource conflict becomes a delivery crisis</li>
+          <li>Skill demand forecasting: which skills will be constrained next quarter based on approved portfolio</li>
+          <li>Automated resource scheduling: AI optimises assignment across projects given constraints — humans approve the plan</li>
+          <li>Prerequisite: 3+ years of consistent, clean project actuals data</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Real-Time Utilisation Visibility</h3>
+        <ul>
+          <li>Agentic AI monitors actual vs planned utilisation continuously — alerts before overload becomes a delivery miss</li>
+          <li>Automated resource reallocation recommendations: when a project slips, AI identifies available capacity and proposes redeployment</li>
+          <li>Context switching detection: AI flags engineers assigned to 4+ concurrent tasks — invisible to traditional resource reports</li>
+          <li>Integration: Azure DevOps, Jira, Workday, ServiceNow — the data exists; AI surfaces it</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ═══ 04 · BENEFITS REALISATION ═══ -->
+<div class="panel" id="p-br"><div class="wrap">
+  <div class="section">
+    <div class="s-label" style="color:var(--b4)">Blueprint 04</div>
+    <div class="s-title">Benefits Realisation Blueprint</div>
+    <p class="s-intro">Benefits realisation is the most consistently neglected PMO function and the one that matters most to the CIO and CFO. Projects are approved on business cases but rarely closed against them. The ICT PMO that owns benefit outcomes — not just delivery milestones — earns a fundamentally different level of executive respect.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b4)">The Benefits Failure Pattern</div>
+    <div class="s-title">Why benefits never get realised — and how to fix it</div>
+    <div class="matrix">
+      <div class="mx-cell">
+        <h4 style="color:#ff5555">Common Failure Modes</h4>
+        <ul>
+          <li>Benefits defined vaguely at business case — "improved efficiency", "better customer experience" with no baseline or measure</li>
+          <li>Benefit ownership unclear — delivery team says business unit owns it; business unit says IT delivered it; nobody tracks it</li>
+          <li>Post-implementation review done 30 days after go-live — before any benefit is measurable</li>
+          <li>Project closed when software is deployed — benefits realisation doesn't begin until then</li>
+          <li>Benefits tracked in isolation — portfolio-level benefit performance never reported to steering</li>
+          <li>No consequence for business cases that don't deliver — sponsors face no accountability</li>
+        </ul>
+      </div>
+      <div class="mx-cell">
+        <h4 style="color:var(--b4)">The Fix — Structural, Not Process</h4>
+        <ul>
+          <li>Benefit hypothesis at Gate 1 — measurable, baselined, with owner named before business case begins</li>
+          <li>Named Benefit Owner (business unit, not PMO) — accountable to steering, not to the PM</li>
+          <li>Benefit realisation plan: milestones at 3, 6, 12, 24 months post-go-live</li>
+          <li>Portfolio benefit dashboard: actual vs target across all active investments — live, not quarterly</li>
+          <li>Benefits gate at portfolio review: underperforming benefits trigger investment re-evaluation</li>
+          <li>Benefit realisation as a KPI for business sponsors — tied to performance conversation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b4)">Benefit Categories</div>
+    <div class="s-title">How to classify and measure ICT benefits</div>
+    <table class="bp-table">
+      <thead><tr><th>Benefit category</th><th>Examples</th><th>Measurement approach</th><th>Realisation horizon</th></tr></thead>
+      <tbody>
+        <tr><td><span class="td-h">Cost Reduction</span>Efficiency and savings</td><td>FTE reduction, licence consolidation, infrastructure savings, vendor rationalisation</td><td>Baseline cost vs actual cost post-implementation. Finance-validated.</td><td>6–12 months post go-live</td></tr>
+        <tr><td><span class="td-h">Revenue Enablement</span>Growth and new capability</td><td>New digital channel, faster time to market, product innovation capability</td><td>Revenue attribution analysis. A/B testing where feasible. Incremental revenue tracked.</td><td>12–24 months</td></tr>
+        <tr><td><span class="td-h">Risk Reduction</span>Compliance and resilience</td><td>Regulatory compliance, cyber risk reduction, system resilience, audit findings resolved</td><td>Risk register delta. Incident frequency and cost. Audit finding closure rate.</td><td>Immediate to 12 months</td></tr>
+        <tr><td><span class="td-h">Productivity Improvement</span>Speed and quality</td><td>Process automation, reduced manual effort, faster decision-making, quality improvement</td><td>Process time measurement before and after. FTE hours redirected. Error rate.</td><td>3–6 months</td></tr>
+        <tr><td><span class="td-h">Customer/Employee Experience</span>Satisfaction and engagement</td><td>NPS improvement, reduced friction, employee satisfaction score, reduced support tickets</td><td>Survey-based with statistical significance. Ticket volume and resolution time.</td><td>6–12 months</td></tr>
+        <tr><td><span class="td-h">Strategic Option Value</span>Future capability</td><td>Platform enablement, data asset creation, AI readiness, architecture modernisation</td><td>Qualitative scoring + subsequent use cases unlocked. Hardest to measure — require honest assessment.</td><td>12–36 months</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout" style="background:var(--b4d);border:1px solid rgba(16,185,129,0.2)">
+      <div class="callout-head" style="color:var(--b4)">🏆 PMO Authority Point</div>
+      <p style="color:rgba(160,255,210,0.85)">The PMO that presents portfolio benefit actuals vs. targets at every steering committee — in the language of P&L, not project milestones — is the PMO that gets funded. Build a live portfolio benefit dashboard. Present it before the CIO asks. The narrative: "We committed to $Xm in benefits from this year's ICT portfolio. We have delivered $Ym — Z% of target. Here is what is on track, what is at risk, and what we recommend." That conversation earns authority no governance framework can grant.</p>
+    </div>
+  </div>
+</div></div>
+
+<!-- ═══ 05 · AI-AUGMENTED PMO ═══ -->
+<div class="panel" id="p-ai"><div class="wrap">
+  <div class="section">
+    <div class="s-label" style="color:var(--b5)">Blueprint 05</div>
+    <div class="s-title">AI-Augmented PMO Blueprint</div>
+    <p class="s-intro">Agentic AI is making traditional PMO coordination interfaces obsolete. AI that autonomously responds to trigger events — a slipping project, a resource gap, a benefit variance — removes the need for manual coordination across multiple tools, shifting the PMO's focus toward portfolio-level decision-making and judgment.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b5)">AI Capability Map</div>
+    <div class="s-title">What AI now does in the PMO — and what remains human</div>
+    <table class="bp-table">
+      <thead><tr><th>PMO function</th><th>AI capability (2026)</th><th>Human role</th><th>Readiness prerequisite</th></tr></thead>
+      <tbody>
+        <tr><td><span class="td-h">Project Status Reporting</span></td><td>AI aggregates data from Jira, Azure DevOps, financials — generates draft status report in natural language. NLP extracts risks from meeting notes and emails.</td><td>Review, contextualise, approve. Add judgment AI cannot provide.</td><td>Integrated toolchain with clean data. NLP tools configured per project type.</td></tr>
+        <tr><td><span class="td-h">Risk Identification</span></td><td>Predictive models flag schedule variance, budget overrun, and resource constraint risk before they become issues. Trained on historical project patterns.</td><td>Assess severity, decide response, escalate. AI flags — humans decide.</td><td>3+ years of consistent historical project data. Risk taxonomy standardised.</td></tr>
+        <tr><td><span class="td-h">Resource Scheduling</span></td><td>AI optimises resource assignment across portfolio given constraints — skill requirements, availability, WIP limits, project priority.</td><td>Approve or override AI recommendations. Handle political and relationship dimensions.</td><td>Skills taxonomy in HRIS. Project demand data in PPM tool. Integration between systems.</td></tr>
+        <tr><td><span class="td-h">Portfolio Forecasting</span></td><td>Real-time scenario modelling: what happens to portfolio delivery if Project X is delayed? AI recalculates dependencies and resource impacts instantly.</td><td>Select scenario, make strategic decision, communicate. AI models — humans choose.</td><td>Dependency mapping in PPM tool. Financial model integration.</td></tr>
+        <tr><td><span class="td-h">Benefits Tracking</span></td><td>AI monitors KPIs from operational systems — automatically updates benefit realisation dashboard when data is available.</td><td>Interpret variance, investigate underperformance, recommend portfolio action.</td><td>KPI data accessible from operational systems. Benefit baseline recorded at project close.</td></tr>
+        <tr><td><span class="td-h">Stakeholder Sentiment</span></td><td>AI analyses communications (meeting transcripts, emails, surveys) to gauge stakeholder engagement risk and identify early signals of resistance.</td><td>Act on signals. Have the human conversations AI cannot have.</td><td>Communication data in governed system. Privacy and consent framework in place.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b5)">Implementation Roadmap</div>
+    <div class="s-title">Three-horizon AI adoption for the ICT PMO</div>
+    <div class="g3">
+      <div class="card" style="border-top:2px solid var(--b5)">
+        <div class="card-icon">📊</div>
+        <h3>Horizon 1 · Data Foundation (Now)</h3>
+        <p>AI is only as good as the data it operates on. Only 14% of IT leaders are confident their data is AI-ready. This is the prerequisite, not the afterthought.</p>
+        <ul>
+          <li>Standardise project data fields across all PPM tool entries</li>
+          <li>Close historical data gaps — 3 years minimum for predictive models</li>
+          <li>Integrate PPM, HRIS, financial, and DevOps toolchains</li>
+          <li>Establish data quality KPI — measured monthly</li>
+          <li>Context engineering: structure project data for AI consumption</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b5)">
+        <div class="card-icon">🤖</div>
+        <h3>Horizon 2 · Augmented PMO (6–18 months)</h3>
+        <p>AI assists PMO analysts with routine tasks. Humans remain in control of all decisions. The PMO team's time shifts from data gathering to decision support.</p>
+        <ul>
+          <li>AI-generated draft status reports — PMO reviews and approves</li>
+          <li>Predictive risk flagging — PMO interprets and escalates</li>
+          <li>NLP meeting note extraction — actions and risks surfaced automatically</li>
+          <li>Resource optimisation recommendations — PM approves deployment</li>
+          <li>Benefits dashboard automation — live data, not manual update</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b5)">
+        <div class="card-icon">⚡</div>
+        <h3>Horizon 3 · Agentic PMO (18–36 months)</h3>
+        <p>AI agents autonomously respond to portfolio trigger events. PMO focuses on strategic portfolio management and exception handling. This is the VMO model.</p>
+        <ul>
+          <li>Agentic scheduling: agent detects resource gap, proposes reallocation, executes upon approval</li>
+          <li>Continuous portfolio rebalancing: AI recommends investment shifts as conditions change</li>
+          <li>Automated stage gate evidence collection — humans make the decision</li>
+          <li>Natural language portfolio queries: "What projects are at risk of missing Q4 delivery?"</li>
+          <li>Human role: judgment, relationships, strategy, exception management</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="background:var(--b5d);border:1px solid rgba(245,158,11,0.2)">
+      <div class="callout-head" style="color:var(--b5)">⚠️ The AI PMO Warning</div>
+      <p style="color:rgba(255,220,150,0.85)">Context engineering is replacing prompt engineering as the critical PMO AI skill. Writing better prompts is not enough for complex portfolio decisions. The PMO that invests in structuring its data and project context for AI consumption will get dramatically better outputs than one that writes better questions. <strong>Garbage in, garbage out still holds.</strong> And agentic AI that acts on bad data doesn't just produce bad reports — it makes bad decisions at machine speed.</p>
+    </div>
+  </div>
+</div></div>
+
+<!-- ═══ 06 · OPERATING MODEL ═══ -->
+<div class="panel" id="p-om"><div class="wrap">
+  <div class="section">
+    <div class="s-label" style="color:var(--b6)">Blueprint 06</div>
+    <div class="s-title">PMO Operating Model Blueprint</div>
+    <p class="s-intro">The ICT PMO operating model determines whether the function enables delivery or obstructs it. The 2026 shift is from centralised command-and-control to federated enablement — smaller, product-aligned PMO functions that operate with autonomy and report outcomes, not compliance.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b6)">PMO Models</div>
+    <div class="s-title">Three PMO archetypes — choose deliberately</div>
+    <div class="g3">
+      <div class="card" style="border-top:2px solid var(--b3)">
+        <div class="card-icon">🏛️</div>
+        <h3>Directive PMO</h3>
+        <p>Centralised control. Sets standards, owns methodology, assigns PMs, enforces compliance. Traditional model. Appropriate for highly regulated, low-ambiguity environments.</p>
+        <ul>
+          <li>Strengths: consistency, governance rigour, clear accountability</li>
+          <li>Weaknesses: slow, creates bottlenecks, stifles product team autonomy</li>
+          <li>Best for: infrastructure, compliance, and high-risk programmes</li>
+          <li>2026 signal: declining in favour for software and product delivery</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b2)">
+        <div class="card-icon">🤝</div>
+        <h3>Supportive PMO</h3>
+        <p>Enablement model. Provides templates, coaching, tooling, and portfolio visibility. Teams own their delivery. PMO owns standards and reporting.</p>
+        <ul>
+          <li>Strengths: speed, team autonomy, low overhead, trust-building</li>
+          <li>Weaknesses: requires mature delivery teams; weak on governance enforcement</li>
+          <li>Best for: agile and hybrid product portfolios</li>
+          <li>2026 signal: most common model in high-performing ICT PMOs</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b4)">
+        <div class="card-icon">🎯</div>
+        <h3>VMO — Value Management Office</h3>
+        <p>The 2026 evolution. Focuses on benefit outcomes, strategic alignment, and portfolio intelligence. Governs by value, not by process. The CIO's strategic partner.</p>
+        <ul>
+          <li>Strengths: executive credibility, outcome focus, strategic relevance</li>
+          <li>Weaknesses: requires strong business acumen — only 18% of PMO professionals have it</li>
+          <li>Best for: mature organisations with CIO mandate for transformation</li>
+          <li>2026 signal: PMOs that don't evolve toward VMO risk obsolescence</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b6)">PMO Roles</div>
+    <div class="s-title">The 2026 ICT PMO team — what it looks like at maturity</div>
+    <table class="bp-table">
+      <thead><tr><th>Role</th><th>Primary accountability</th><th>Key 2026 capability</th></tr></thead>
+      <tbody>
+        <tr><td><span class="td-h">PMO Director / Head of PMO</span></td><td>Portfolio performance, CIO relationship, strategic PMO evolution</td><td>Business acumen to translate delivery into P&L language. AI portfolio literacy.</td></tr>
+        <tr><td><span class="td-h">Portfolio Analyst</span></td><td>Portfolio data, reporting, tooling, AI model inputs</td><td>Data governance, PPM tooling, AI-assisted reporting, context engineering</td></tr>
+        <tr><td><span class="td-h">Senior Project / Programme Manager</span></td><td>Delivery of complex, high-risk programmes</td><td>Hybrid delivery fluency, stakeholder management, AI tool adoption, benefit ownership</td></tr>
+        <tr><td><span class="td-h">Delivery Coach / Agile Coach</span></td><td>Team delivery capability uplift, methodology coaching</td><td>SAFe, Scrum, Kanban, and hybrid — method-agnostic coaching</td></tr>
+        <tr><td><span class="td-h">Benefits Realisation Manager</span></td><td>Benefit hypothesis definition, tracking, and reporting</td><td>Financial modelling, business case construction, post-implementation analysis</td></tr>
+        <tr><td><span class="td-h">Resource Manager</span></td><td>Capacity planning, skill forecasting, resource conflict resolution</td><td>AI-assisted scheduling, skills taxonomy management, workforce planning</td></tr>
+        <tr><td><span class="td-h">Change & Communications Lead</span></td><td>Stakeholder engagement, change readiness, adoption</td><td>AI adoption change management, sentiment analysis interpretation, executive communication</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b6)">Federated Model</div>
+    <div class="s-title">Central PMO + embedded delivery support — the balance</div>
+    <div class="callout" style="background:var(--b6d);border:1px solid rgba(236,72,153,0.2)">
+      <div class="callout-head" style="color:var(--b6)">📌 The 2026 Structural Shift</div>
+      <p style="color:rgba(255,190,230,0.85)">You do not need one giant PMO calling every shot. You need <strong>smaller, product-aligned delivery support embedded in ARTs and programmes</strong>, with a central PMO owning portfolio intelligence, standards, and governance. Central PMO sets the what and the why. Embedded delivery support owns the how. This is the model that enables speed without losing accountability. The central PMO becomes the portfolio brain — not the delivery police.</p>
+    </div>
+  </div>
+</div></div>
+
+<!-- ═══ 07 · REPORTING & METRICS ═══ -->
+<div class="panel" id="p-rm"><div class="wrap">
+  <div class="section">
+    <div class="s-label" style="color:var(--b7)">Blueprint 07</div>
+    <div class="s-title">Reporting & Metrics Blueprint</div>
+    <p class="s-intro">The PMO reporting transformation in 2026 is from status recitation to portfolio intelligence. The shift from "here is what happened" to "here is what it means and what we recommend" is where PMO authority is built or lost. AI generates the status — humans provide the judgment.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b7)">Metric Stack</div>
+    <div class="s-title">Four reporting layers — each serving a different audience</div>
+    <div class="g2">
+      <div class="card" style="border-top:2px solid var(--b6)">
+        <div class="card-icon">🏛️</div>
+        <h3>Layer 1 · Portfolio Health (Board / CIO)</h3>
+        <p>Strategic performance of the ICT investment portfolio. Monthly to quarterly. Language: outcomes and value, not milestones and tasks.</p>
+        <ul>
+          <li><strong>Portfolio benefit realisation:</strong> actuals vs. targets by investment category</li>
+          <li><strong>Strategic alignment score:</strong> % of active investment aligned to strategic themes</li>
+          <li><strong>Portfolio ROI:</strong> benefit value delivered vs. total portfolio spend</li>
+          <li><strong>Investment health:</strong> % of portfolio on track, at risk, in distress</li>
+          <li><strong>AI portfolio performance:</strong> AI initiative ROI vs. AI investment</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b2)">
+        <div class="card-icon">🚂</div>
+        <h3>Layer 2 · Programme Performance (Executives)</h3>
+        <p>Programme and major project health. Fortnightly. Language: decisions needed, risks escalated, benefits on track.</p>
+        <ul>
+          <li><strong>RAG status:</strong> objective criteria, not PM optimism</li>
+          <li><strong>Schedule performance index (SPI):</strong> earned value metric</li>
+          <li><strong>Cost performance index (CPI):</strong> budget vs. actuals trend</li>
+          <li><strong>Scope change volume:</strong> unplanned scope as % of approved baseline</li>
+          <li><strong>Risk register heat:</strong> top 5 risks with owner and mitigation status</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b5)">
+        <div class="card-icon">⚡</div>
+        <h3>Layer 3 · Delivery Flow (PMO / Delivery Teams)</h3>
+        <p>Week-to-week delivery performance. Weekly. Language: throughput, blockers, capacity, predictability.</p>
+        <ul>
+          <li><strong>Velocity / throughput:</strong> story points or features completed per sprint</li>
+          <li><strong>PI predictability:</strong> % features delivered vs. committed (SAFe teams)</li>
+          <li><strong>Cycle time:</strong> average time from start to done per work item</li>
+          <li><strong>Blocker age:</strong> unresolved blockers and days outstanding</li>
+          <li><strong>Unplanned injection rate:</strong> % unplanned work vs. planned capacity</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b4)">
+        <div class="card-icon">👥</div>
+        <h3>Layer 4 · Capacity & Resource (Resource Managers)</h3>
+        <p>Resource health across the portfolio. Monthly. Language: utilisation, gaps, conflicts, risk of burnout.</p>
+        <ul>
+          <li><strong>Utilisation by role:</strong> planned vs. actual — flag anyone above 85%</li>
+          <li><strong>Skill gap index:</strong> demand vs. supply by capability cluster</li>
+          <li><strong>Contractor dependency:</strong> % of portfolio delivery capacity on contingent workers</li>
+          <li><strong>Time-to-fill:</strong> average days to fill open resource gaps</li>
+          <li><strong>Team wellbeing signal:</strong> SPACE framework — satisfaction, efficiency</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b7)">RAG Criteria</div>
+    <div class="s-title">Objective RAG status — removing optimism bias</div>
+    <p class="s-intro">RAG status is only useful when it is objective. The most common PMO failure is allowing PMs to self-rate Green when the data says Amber. Define criteria before the project starts — not after the sponsor asks why it's Red.</p>
+    <table class="bp-table">
+      <thead><tr><th>Dimension</th><th>🟢 Green</th><th>🟡 Amber</th><th>🔴 Red</th></tr></thead>
+      <tbody>
+        <tr><td><span class="td-h">Schedule</span></td><td>Within 5% of plan. No critical path impact.</td><td>5–15% variance. Critical path at risk. Recovery plan in place.</td><td>&gt;15% variance. Critical path impacted. Recovery plan not credible.</td></tr>
+        <tr><td><span class="td-h">Budget</span></td><td>Within 5% of approved budget. CPI 0.95–1.05.</td><td>5–10% over. CPI 0.85–0.95. Reforecast in progress.</td><td>&gt;10% over. CPI &lt;0.85. Reforecast requires steering decision.</td></tr>
+        <tr><td><span class="td-h">Scope</span></td><td>Within approved baseline. Changes within tolerance.</td><td>Material scope change pending approval. Baseline at risk.</td><td>Scope change approved without corresponding budget/schedule adjustment.</td></tr>
+        <tr><td><span class="td-h">Risk</span></td><td>No unmitigated Tier 1 risks. Risk register current.</td><td>One or more Tier 1 risks with mitigation in progress. Owner assigned.</td><td>Unmitigated Tier 1 risk with no credible mitigation. Escalation required.</td></tr>
+        <tr><td><span class="td-h">Benefits</span></td><td>Benefit realisation on track. Benefit owner engaged.</td><td>Benefit realisation at risk. Dependency on external factor.</td><td>Benefits unlikely to be achieved at current trajectory. Steering decision required.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></div>
+
+<!-- ═══ 08 · STAKEHOLDER MANAGEMENT ═══ -->
+<div class="panel" id="p-sh"><div class="wrap">
+  <div class="section">
+    <div class="s-label" style="color:var(--b8)">Blueprint 08</div>
+    <div class="s-title">Stakeholder Management Blueprint</div>
+    <p class="s-intro">Stakeholder management is the PMO capability with the highest correlation to project success and the lowest investment in most organisations. AI can now analyse sentiment, flag engagement risk, and draft communications — but the relationship work, the difficult conversations, and the trust-building remain irreducibly human.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b8)">Stakeholder Landscape</div>
+    <div class="s-title">ICT PMO stakeholder map — interests, influence, and risk</div>
+    <table class="bp-table">
+      <thead><tr><th>Stakeholder</th><th>Primary interest</th><th>Influence</th><th>Engagement risk</th><th>PMO approach</th></tr></thead>
+      <tbody>
+        <tr><td><span class="td-h">CIO</span></td><td>Portfolio performance, AI strategy, board confidence</td><td>High</td><td>Low if PMO demonstrates value; high if PMO is seen as overhead</td><td>Weekly 1:1 with portfolio intelligence briefing. No surprises.</td></tr>
+        <tr><td><span class="td-h">CFO</span></td><td>Investment ROI, budget adherence, benefit realisation</td><td>High</td><td>Medium — finance speaks a different language. Bridge the gap or lose the budget.</td><td>Monthly benefit realisation report in financial language. CPI and budget trend.</td></tr>
+        <tr><td><span class="td-h">Business Unit Leaders</span></td><td>Speed of delivery, business outcome, minimal disruption</td><td>High</td><td>High — "IT never delivers on time or budget" is the default prior. Manage actively.</td><td>Fortnightly sponsor update. Escalate decisions to them, not past them.</td></tr>
+        <tr><td><span class="td-h">IT Delivery Teams</span></td><td>Clear requirements, protected capacity, realistic timelines</td><td>Medium</td><td>Medium — PMO perceived as adding overhead. Prove value by removing blockers, not adding gates.</td><td>Serve them first. Ask what the PMO can remove, not what it can add.</td></tr>
+        <tr><td><span class="td-h">Vendors / Partners</span></td><td>Clear scope, timely decisions, payment, relationship continuity</td><td>Medium</td><td>Low if managed well; high if decisions are slow and scope is unclear.</td><td>Governance cadence in contract. Decision SLA agreed. Escalation path defined.</td></tr>
+        <tr><td><span class="td-h">Risk / Compliance / Legal</span></td><td>Risk visibility, regulatory adherence, audit defensibility</td><td>Medium–High for regulated programmes</td><td>Low if engaged early; high if surprised by a risk they should have been told about.</td><td>Include in stage gate reviews. Risk register shared proactively, not after the fact.</td></tr>
+        <tr><td><span class="td-h">End Users</span></td><td>Usability, minimal disruption, training support</td><td>Low formally; high in adoption success</td><td>High — user resistance is the most common cause of benefits not being realised after go-live.</td><td>Change management plan includes user engagement from Discovery, not just before go-live.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b8)">Communication Design</div>
+    <div class="s-title">Async-first stakeholder communication — the 2026 standard</div>
+    <div class="g2">
+      <div class="card">
+        <h3>Keep Synchronous</h3>
+        <ul>
+          <li>Portfolio steering decisions — alignment requires live negotiation</li>
+          <li>Escalation discussions — risk and scope decisions with business impact</li>
+          <li>Stage gate reviews — go/no-go requires accountable presence</li>
+          <li>Difficult conversations — performance, scope disputes, vendor issues</li>
+          <li>Relationship investment — quarterly lunch with sponsors, not status meetings</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Move Asynchronous</h3>
+        <ul>
+          <li>Weekly project status → written RAG report with AI-assisted narrative</li>
+          <li>Risk updates → risk digest circulated Monday AM</li>
+          <li>Benefit tracking → live dashboard, not presented in meetings</li>
+          <li>Decision documentation → async record of decisions made in sync sessions</li>
+          <li>Lessons learned → structured survey before retrospective, not during</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b8)">Difficult Conversations</div>
+    <div class="s-title">The PMO conversations that determine executive credibility</div>
+    <div class="checklist">
+      <div class="cl-item"><input type="checkbox" id="sh1"><label for="sh1"><strong>"This project needs to stop"</strong>The hardest PMO conversation. Frame as portfolio stewardship, not project failure. "Continuing to invest in this project consumes $Xm that could deliver $Ym elsewhere. Here is my recommendation and the data behind it." Bring the CIO — don't go alone.</label></div>
+      <div class="cl-item"><input type="checkbox" id="sh2"><label for="sh2"><strong>"The business case won't deliver"</strong>When benefit tracking shows the investment will not return its promise. Present early — not at the post-implementation review. "At current trajectory, we will deliver 60% of the committed benefit. Here are three options and their implications."</label></div>
+      <div class="cl-item"><input type="checkbox" id="sh3"><label for="sh3"><strong>"We need more time and money"</strong>Never present without a root cause, a recovery plan, and a decision framing. "The project is Amber because of X. To recover, we need Y. The alternative is Z. We need a decision by [date]." Ambiguity invites delay.</label></div>
+      <div class="cl-item"><input type="checkbox" id="sh4"><label for="sh4"><strong>"Your scope change will delay delivery by 3 months"</strong>Make the trade-off explicit and get a decision. Never absorb scope silently. "Adding X will delay Y by 3 months or cost $Z to maintain the date. Which do you prefer?" Document the decision within 24 hours.</label></div>
+      <div class="cl-item"><input type="checkbox" id="sh5"><label for="sh5"><strong>"The vendor is not performing"</strong>Engage procurement and legal early. Document performance against contract. Frame as risk management, not relationship destruction. "Here is the performance data vs. contract. Here are our options. I recommend X."</label></div>
+    </div>
+
+    <div class="callout" style="background:var(--b8d);border:1px solid rgba(132,204,22,0.2)">
+      <div class="callout-head" style="color:var(--b8)">🏆 PMO Authority Point</div>
+      <p style="color:rgba(200,240,150,0.85)">The PMO that only reports what stakeholders want to hear has no authority. The PMO that tells executives what they need to hear — with data, with options, and with a recommendation — earns the trust that no governance framework can create. <strong>Radical honesty, delivered with respect and a solution, is the PMO's most valuable capability.</strong> AI can draft the report. Only you can have the conversation.</p>
+    </div>
+  </div>
+</div></div>
+
+<div class="footer">
+  <div><strong>ICT PMO Blueprint Wiki · 2026</strong> — Portfolio Management · Governance · Resource & Capacity · Benefits Realisation · AI-Augmented PMO · Operating Model · Reporting & Metrics · Stakeholder Management</div>
+  <div>Sources: Gartner PPM Predicts 2026 · PMI Pulse of the Profession 2025 · IDC · Epicflow · Prism PPM · HotPMO · Planisware SPM · MSH PMO Trends</div>
+</div>
+
+<script>
+const btns=document.querySelectorAll('.nav-btn');
+const panels=document.querySelectorAll('.panel');
+btns.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const t=btn.dataset.p;
+    btns.forEach(b=>b.classList.remove('active'));
+    panels.forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('p-'+t)?.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+document.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+  const k='pmo-'+cb.id;
+  if(localStorage.getItem(k)==='true')cb.checked=true;
+  cb.addEventListener('change',()=>localStorage.setItem(k,cb.checked));
+});
+</script>
+</body>
+</html>
